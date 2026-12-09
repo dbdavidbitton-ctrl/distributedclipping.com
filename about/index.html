@@ -1802,6 +1802,17 @@ a.wt:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px color-mix(
     <h2 id="relH">Go deeper</h2>
     <div class="rel-grid"><a class="rel" href="../team/"><strong>Team</strong><em>The operators behind every campaign</em><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a class="rel" href="../network/"><strong>Network</strong><em>3B+ followers in every niche</em><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a class="rel" href="../services/"><strong>Services</strong><em>Six layers, one machine</em><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a class="rel" href="../industries/"><strong>Industries</strong><em>65 playbooks, one for yours</em><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
   </section>
+  <section class="ind-play goals-how" id="approach" aria-labelledby="gwH">
+    <div class="sec-head">
+      <h2 id="gwH">Built around your goals.<br><span>Finalized on the call.</span></h2>
+      <p class="sec-sub">There's no fixed package. We assess your business and what you need it to do, then use the layers that get you there.</p>
+    </div>
+    <div class="ip-grid">
+      <article class="ip-card"><p class="ip-n">Step 01</p><h3>We assess your business</h3><p>Your product, audience, markets and where you are today, before anything gets built.</p></article>
+      <article class="ip-card"><p class="ip-n">Step 02</p><h3>We match the layers to your goals</h3><p>Launch, growth, sales or narrative. We use only the layers that move your goal and combine them into one plan.</p></article>
+      <article class="ip-card"><p class="ip-n">Step 03</p><h3>We finalize it on the call</h3><p>Strategy, stack, timeline and budget, agreed live with you. Campaigns start at $10,000.</p></article>
+    </div>
+  </section>
   <section class="call" id="book" aria-labelledby="callH">
     <div class="bk">
       <div class="bk-aura" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -1877,12 +1888,6 @@ a.wt:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px color-mix(
   <p class="ft-mark" aria-hidden="true">distributed</p>
 </footer>
 
-<div class="dock" role="group" aria-label="Palette">
-  <button type="button" data-p="thermal"><i style="background:linear-gradient(135deg,#3a0f8f,#ff1f6d,#ff7a1a,#ffd84a)"></i><span>Thermal</span></button>
-  <button type="button" data-p="spectrum"><i style="background:conic-gradient(#ff4d8d,#ffb24d,#d6ff5c,#5cffd0,#8a7dff,#ff4d8d)"></i><span>Spectrum</span></button>
-  <button type="button" data-p="signal"><i style="background:#000;box-shadow:-2px 0 0 #ff2a2a inset,2px 0 0 #00e5ff inset,0 0 0 1px #fff"></i><span>Signal</span></button>
-  <button type="button" data-p="mercury"><i style="background:linear-gradient(120deg,#1c1d20,#8d9097,#f4f5f7,#d63cff)"></i><span>Mercury</span></button>
-</div>
 
 <script>
 (() => {
@@ -2712,15 +2717,8 @@ document.querySelectorAll("canvas[data-draw]").forEach(cv => { const sg = cv.get
   addEventListener("resize", size); });
 
 /* ---- palette dock ---- */
-const dock = document.querySelectorAll('.dock[aria-label="Palette"] button');
-
-function setPal(p) { root.dataset.pal = p; dock.forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p)); try { localStorage.setItem("dist-agency-pal", p); } catch (e) {} mark.recolor(); hero.recolor(); if (pvRun) PC = pvColors(); }
-dock.forEach(b => b.addEventListener("click", () => setPal(b.dataset.p)));
-addEventListener("keydown", e => { if (e.target.closest("input, textarea")) return; const i = "1234".indexOf(e.key); if (i >= 0) setPal(dock[i].dataset.p); });
-let saved = null; try { saved = localStorage.getItem("dist-agency-pal"); } catch (e) {}
-if (![...dock].some(b => b.dataset.p === saved)) saved = "mercury";
-dock.forEach(b => b.setAttribute("aria-pressed", b.dataset.p === saved));
-root.dataset.pal = saved; hero.recolor();
+// theme is fixed to Mercury (the palette switcher was removed)
+root.dataset.pal = "mercury"; hero.recolor();
 })();
 </script>
 </body>

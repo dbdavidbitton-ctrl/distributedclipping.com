@@ -1803,12 +1803,6 @@ a.wt:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px color-mix(
   <p class="ft-mark" aria-hidden="true">distributed</p>
 </footer>
 
-<div class="dock" role="group" aria-label="Palette">
-  <button type="button" data-p="thermal"><i style="background:linear-gradient(135deg,#3a0f8f,#ff1f6d,#ff7a1a,#ffd84a)"></i><span>Thermal</span></button>
-  <button type="button" data-p="spectrum"><i style="background:conic-gradient(#ff4d8d,#ffb24d,#d6ff5c,#5cffd0,#8a7dff,#ff4d8d)"></i><span>Spectrum</span></button>
-  <button type="button" data-p="signal"><i style="background:#000;box-shadow:-2px 0 0 #ff2a2a inset,2px 0 0 #00e5ff inset,0 0 0 1px #fff"></i><span>Signal</span></button>
-  <button type="button" data-p="mercury"><i style="background:linear-gradient(120deg,#1c1d20,#8d9097,#f4f5f7,#d63cff)"></i><span>Mercury</span></button>
-</div>
 
 <script>
 (() => {
@@ -2643,15 +2637,8 @@ document.querySelectorAll("canvas[data-draw]").forEach(cv => { const sg = cv.get
   document.querySelectorAll(".lg-doc section").forEach(s => io.observe(s)); } }
 
 /* ---- palette dock ---- */
-const dock = document.querySelectorAll('.dock[aria-label="Palette"] button');
-
-function setPal(p) { root.dataset.pal = p; dock.forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p)); try { localStorage.setItem("dist-agency-pal", p); } catch (e) {} mark.recolor(); hero.recolor(); if (pvRun) PC = pvColors(); }
-dock.forEach(b => b.addEventListener("click", () => setPal(b.dataset.p)));
-addEventListener("keydown", e => { if (e.target.closest("input, textarea")) return; const i = "1234".indexOf(e.key); if (i >= 0) setPal(dock[i].dataset.p); });
-let saved = null; try { saved = localStorage.getItem("dist-agency-pal"); } catch (e) {}
-if (![...dock].some(b => b.dataset.p === saved)) saved = "mercury";
-dock.forEach(b => b.setAttribute("aria-pressed", b.dataset.p === saved));
-root.dataset.pal = saved; hero.recolor();
+// theme is fixed to Mercury (the palette switcher was removed)
+root.dataset.pal = "mercury"; hero.recolor();
 })();
 </script>
 </body>
