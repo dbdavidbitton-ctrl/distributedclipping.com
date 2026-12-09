@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://distributedclipping.com/sitemap.xml
