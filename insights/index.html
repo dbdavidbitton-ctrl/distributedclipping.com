@@ -2424,7 +2424,7 @@ const hero = (() => {
    inline booker with real availability; the visitor's console plan rides along in the notes. The embed only loads when the
    visitor scrolls near the call box, so it never slows the first paint. Until CAL_LINK is set, the picker below runs as a
    fallback and hands off to Cal.com with the choice prefilled. ---- */
-const CAL_LINK = "";   // e.g. "distributed/strategy-call"
+const CAL_LINK = "david-bitton-fprpao/30min";   // e.g. "distributed/strategy-call"
 function calPlanNote() { try { const p = JSON.parse(sessionStorage.getItem("dist-plan")); if (p) return `Console plan: $${p.budget.toLocaleString("en-US")}/mo · ${p.goal} · ${p.months * 30} days · split ${p.split.join("/")}`; } catch (e) {} return ""; }
 if (CAL_LINK && $("calEmbed")) {
   const mount = () => {
